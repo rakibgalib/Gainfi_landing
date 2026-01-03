@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GainFi - AI-Native Communication Infrastructure | NeuronMine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&amp;display=swap" rel="stylesheet">
+  <style>
+        @font-face {
+            font-family: 'Supera Gothic Extra Bold';
+            src: local('Arial Black'), local('Helvetica Neue Bold');
+            font-weight: 800;
+            font-style: normal;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            background: #F8F5F4;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1.25rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            height: 45px;
+            width: auto;
+        }
+
+        .nav-logo-text {
+            display: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a4a4a;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #1a1a1a;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #1a1a1a;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0 8rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(37, 99, 235, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero-logo {
+            width: 150px;
+            height: auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #1a1a1a;
+            color: white;
+            padding: 0.625rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .hero-text-center {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.375rem;
+            color: #4a4a4a;
+            margin-bottom: 0;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        /* Hero Cards */
+        .hero-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .hero-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #f0f0f0;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        }
+
+        .hero-card-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-card-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: white;
+        }
+
+        .hero-card h3 {
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-card p {
+            color: #6a6a6a;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 0;
+        }
+
+        section:nth-child(even) {
+            background: #fafafa;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .section-description {
+            font-size: 1.25rem;
+            color: #4a4a4a;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Problem Section */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .problem-content h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 1.5rem;
+        }
+
+        .problem-content p {
+            color: #4a4a4a;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1.0625rem;
+        }
+
+        .problem-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .problem-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+            padding: 1.75rem;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e8e8e8;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        .problem-item:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            transform: translateX(4px);
+        }
+
+        .problem-item-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .problem-item-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: #dc2626;
+        }
+
+        .problem-item-text {
+            color: #2a2a2a;
+            font-weight: 500;
+            padding-top: 0.75rem;
+            font-size: 1rem;
+        }
+
+        /* Approach Box */
+        .approach-box {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            padding: 4rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(37, 99, 235, 0.2);
+        }
+
+        .approach-box p {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .approach-box p:last-child {
+            margin-bottom: 0;
+            font-weight: 700;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid #e8e8e8;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .feature-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: #2563eb;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card > p {
+            color: #4a4a4a;
+            margin-bottom: 1.75rem;
+            line-height: 1.7;
+            font-size: 1.0625rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.875rem;
+        }
+
+        .feature-list li {
+            color: #4a4a4a;
+            padding-left: 1.75rem;
+            position: relative;
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2563eb;
+            font-weight: bold;
+            font-size: 1.125rem;
+        }
+
+        .feature-list strong {
+            color: #1a1a1a;
+        }
+
+        /* Architecture Diagram */
+        .architecture-diagram {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .arch-item {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid #e8e8e8;
+            text-align: center;
+            transition: box-shadow 0.3s;
+        }
+
+        .arch-item:hover {
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .arch-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            font-size: 1.75rem;
+            font-weight: 700;
+            border-radius: 50%;
+            margin-bottom: 1.75rem;
+        }
+
+        .arch-item h4 {
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
+
+        .arch-item p {
+            color: #4a4a4a;
+            line-height: 1.7;
+            font-size: 1.0625rem;
+        }
+
+        /* Use Cases Grid */
+        .usecases-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .usecase-item {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 14px;
+            border: 1px solid #e8e8e8;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .usecase-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .usecase-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+        }
+
+        .usecase-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: #2563eb;
+        }
+
+        .usecase-item p {
+            color: #1a1a1a;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            line-height: 1.5;
+        }
+
+        .usecases-note {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2.5rem;
+            border-top: 2px solid #e8e8e8;
+        }
+
+        .usecases-note p {
+            color: #4a4a4a;
+            font-size: 1.125rem;
+            font-weight: 500;
+        }
+
+        /* Differentiators Grid */
+        .differentiators-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .differentiator-item {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid #e8e8e8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: box-shadow 0.3s;
+        }
+
+        .differentiator-item:hover {
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .differentiator-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .differentiator-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: #16a34a;
+        }
+
+        .differentiator-item p {
+            color: #2a2a2a;
+            font-weight: 500;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        .differentiator-note {
+            max-width: 1000px;
+            margin: 4rem auto 0;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 16px;
+            border-left: 5px solid #f59e0b;
+        }
+
+        .differentiator-note p {
+            color: #78350f;
+            line-height: 1.8;
+            font-size: 1.0625rem;
+        }
+
+        /* Vision Box */
+        .vision-box {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 4rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            border: 1px solid #e8e8e8;
+        }
+
+        .vision-box p {
+            font-size: 1.25rem;
+            color: #4a4a4a;
+            margin-bottom: 1.75rem;
+            line-height: 1.8;
+        }
+
+        .vision-box p:first-child {
+            font-size: 1.5rem;
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+
+        .vision-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 4rem 0 2.5rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-logo img {
+            height: 70px;
+            width: auto;
+        }
+
+        .footer-logo-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            font-family: 'Supera Gothic Extra Bold', 'Arial Black', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        .footer-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            color: #e8e8e8;
+        }
+
+        .footer-link {
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-link a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.0625rem;
+            transition: color 0.3s;
+        }
+
+        .footer-link a:hover {
+            color: #93c5fd;
+        }
+
+        .footer-bottom {
+            padding-top: 2.5rem;
+            border-top: 1px solid #404040;
+            color: #a8a8a8;
+            font-size: 0.9375rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 2rem;
+            }
+
+            .nav-container {
+                padding: 0 2rem;
+            }
+
+            .hero-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .architecture-diagram {
+                grid-template-columns: 1fr;
+            }
+
+            .differentiators-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .usecases-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.125rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .problem-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .usecases-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .differentiators-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .usecases-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+  </style>
+ </head>
+ <body>
+  <!-- Navigation -->
+  <nav>
+   <div class="nav-container">
+    <a href="#" class="nav-logo">
+      <img src="GainFi_Logo.JPG" alt="GainFi" onerror="this.style.display='none'">
+      <span class="nav-logo-text">GainFi</span>
+    </a>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#technology">Technology</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#vision">Vision</a>
+    </div>
+   </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="overview">
+   <div class="container">
+    <div class="hero-content">
+     <div class="hero-text-center">
+      <div class="hero-badge">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>
+       AI-NATIVE COMMUNICATION INFRASTRUCTURE
+      </div>
+      <h1><span>GainFi</span> – A NeuronMine Project</h1>
+      <p class="hero-subtitle">Decentralized communication network powered by artificial intelligence. Lower latency, reduced bandwidth, and improved reliability for the next generation of connectivity.</p>
+     </div>
+     <div class="hero-cards">
+      <div class="hero-card">
+       <div class="hero-card-icon">
+        <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z" /> <path d="M2 17l10 5 10-5" /> <path d="M2 12l10 5 10-5" /></svg>
+       </div>
+       <h3>AI Compression</h3>
+       <p>Adaptive, context-aware data compression powered by machine learning</p>
+      </div>
+      <div class="hero-card">
+       <div class="hero-card-icon">
+        <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg>
+       </div>
+       <h3>Smart Routing</h3>
+       <p>Real-time optimized relay selection with predictive path analysis</p>
+      </div>
+      <div class="hero-card">
+       <div class="hero-card-icon">
+        <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M23 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+       </div>
+       <h3>Decentralized</h3>
+       <p>No single point of failure — truly resilient mesh network</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- Problem Section -->
+  <section>
+   <div class="container">
+    <div class="section-header">
+     <span class="section-label">THE CHALLENGE</span>
+     <h2>The Problem with Traditional Infrastructure</h2>
+     <p class="section-description">Legacy communication systems struggle with modern demands for speed, efficiency, and reliability.</p>
+    </div>
+    <div class="problem-grid">
+     <div class="problem-content">
+      <h3>Static systems can't keep up</h3>
+      <p>Traditional communication infrastructure relies on static routing, centralized control, and inefficient data handling. These systems were designed for a different era and cannot adapt to the dynamic nature of modern networks.</p>
+      <p>As data volumes grow exponentially and applications demand increasingly lower latency and higher resilience, these legacy approaches become critical bottlenecks.</p>
+     </div>
+     <div class="problem-list">
+      <div class="problem-item">
+       <div class="problem-item-icon">
+        <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg>
+       </div>
+       <span class="problem-item-text">Slow to adapt to changing network conditions</span>
+      </div>
+      <div class="problem-item">
+       <div class="problem-item-icon">
+        <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1" /> <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" /></svg>
+       </div>
+       <span class="problem-item-text">Inefficient in bandwidth-constrained environments</span>
+      </div>
+      <div class="problem-item">
+       <div class="problem-item-icon">
+        <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0" /> <line x1="12" y1="2" x2="12" y2="12" /></svg>
+       </div>
+       <span class="problem-item-text">Poorly optimized for edge and P2P communication</span>
+      </div>
+      <div class="problem-item">
+       <div class="problem-item-icon">
+        <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23" /> <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
+       </div>
+       <span class="problem-item-text">Costly to scale and maintain</span>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- Approach Section -->
+  <section>
+   <div class="container">
+    <div class="section-header">
+     <span class="section-label">OUR SOLUTION</span>
+     <h2>GainFi's Approach</h2>
+    </div>
+    <div class="approach-box">
+     <p>GainFi introduces an AI-native communication layer that operates on top of decentralized relay nodes. Instead of pre-defined paths and fixed compression schemes, the network continuously optimizes itself based on observed conditions.</p>
+     <p>At its core, GainFi treats communication as a learning problem.</p>
+    </div>
+   </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="technology">
+   <div class="container">
+    <div class="section-header">
+     <span class="section-label">CORE TECHNOLOGY</span>
+     <h2>Powered by Artificial Intelligence</h2>
+     <p class="section-description">Three interconnected systems working together to create the next generation of communication infrastructure.</p>
+    </div>
+    <div class="features-grid">
+     <div class="feature-card">
+      <div class="feature-icon">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z" /> <path d="M2 17l10 5 10-5" /> <path d="M2 12l10 5 10-5" /></svg>
+      </div>
+      <h3>AI-Driven Compression</h3>
+      <p>Machine learning models adaptively compress data streams based on content type, transmission context, and network conditions.</p>
+      <ul class="feature-list">
+       <li><strong>Context-aware:</strong> Adjusts strategies based on payload characteristics</li>
+       <li><strong>Adaptive fidelity:</strong> Balances compression ratio and quality dynamically</li>
+       <li><strong>Edge-optimized:</strong> Runs efficiently on resource-constrained nodes</li>
+      </ul>
+     </div>
+     <div class="feature-card">
+      <div class="feature-icon">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3" /> <path d="M12 1v6m0 6v6" /> <path d="m4.93 4.93 4.24 4.24m5.66 5.66 4.24 4.24" /> <path d="M1 12h6m6 0h6" /> <path d="m4.93 19.07 4.24-4.24m5.66-5.66 4.24-4.24" /></svg>
+      </div>
+      <h3>Intelligent Relay Routing</h3>
+      <p>AI models select optimal relay routes in real time, evaluating latency, throughput, reliability, and geographic proximity.</p>
+      <ul class="feature-list">
+       <li>Node latency and jitter analysis</li>
+       <li>Throughput and congestion monitoring</li>
+       <li>Historical reliability metrics</li>
+       <li>Geographic and topological proximity</li>
+      </ul>
+     </div>
+     <div class="feature-card">
+      <div class="feature-icon">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <path d="M2 12h20" /> <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
+      </div>
+      <h3>Decentralized Network</h3>
+      <p>A distributed network of independent nodes participating in relaying, compressing, and forwarding data.</p>
+      <ul class="feature-list">
+       <li>No single point of control or failure</li>
+       <li>Nodes contribute compute, bandwidth, and intelligence</li>
+       <li>Scalable across regions and environments</li>
+       <li>Compatible with edge, cloud, and hybrid deployments</li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- Architecture Section -->
+  <section id="architecture">
+   <div class="container">
+    <div class="section-header">
+     <span class="section-label">SYSTEM DESIGN</span>
+     <h2>Architecture Overview</h2>
+     <p class="section-description">A modular system designed to evolve independently as models and hardware improve.</p>
+    </div>
+    <div class="architecture-diagram">
+     <div class="arch-item">
+      <span class="arch-number">1</span>
+      <h4>Edge Nodes</h4>
+      <p>Perform local compression, telemetry collection, and packet forwarding at the network edge.</p>
+     </div>
+     <div class="arch-item">
+      <span class="arch-number">2</span>
+      <h4>AI Optimization Layer</h4>
+      <p>Continuously trains and updates models for compression and routing decisions.</p>
+     </div>
+     <div class="arch-item">
+      <span class="arch-number">3</span>
+      <h4>Control &amp; Coordination Plane</h4>
+      <p>Distributes model updates and aggregates network insights without centralizing traffic.</p>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- Use Cases Section -->
+  <section>
+   <div class="container">
+    <div class="section-header">
+     <span class="section-label">APPLICATIONS</span>
+     <h2>Use Cases</h2>
+     <p class="section-description">GainFi is designed for applications where efficient, adaptive communication is critical.</p>
+    </div>
+    <div class="usecases-grid">
+     <div class="usecase-item">
+      <div class="usecase-icon">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /> <polyline points="3.27 6.96 12 12.01 20.73 6.96" /> <line x1="12" y1="22.08" x2="12" y2="12" /></svg>
+      </div>
+      <p>Distributed IoT &amp; Sensors</p>
+     </div>
+     <div class="usecase-item">
+      <div class="usecase-icon">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2" /> <line x1="8" y1="21" x2="16" y2="21" /> <line x1="12" y1="17" x2="12" y2="21" /></svg>
+      </div>
+      <p>Edge Computing &amp; Analytics</p>
+     </div>
+     <div class="usecase-item">
+      <div class="usecase-icon">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0" /> <path d="M1.42 9a16 16 0 0 1 21.16 0" /> <path d="M8.53 16.11a6 6 0 0 1 6.95 0" /> <line x1="12" y1="20" x2="12.01" y2="20" /></svg>
+      </div>
+      <p>Remote Mesh Networks</p>
+     </div>
+     <div class="usecase-item">
+      <div class="usecase-icon">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg>
+      </div>
+      <p>P2P Communication</p>
+     </div>
+     <div class="usecase-item">
+      <div class="usecase-icon">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+      </div>
+      <p>Resilient Communications</p>
+     </div>
+    </div>
+    <div class="usecases-note">
+     <p>Infrastructure-agnostic • Integrates with existing network stacks</p>
+    </div>
+   </div>
+  </section>
+
+  <!-- Differentiators Section -->
+  <section>
+   <div class="container">
+    <div class="section-header">
+     <span class="section-label">KEY ADVANTAGES</span>
+     <h2>Why GainFi Is Different</h2>
+    </div>
+    <div class="differentiators-grid">
+     <div class="differentiator-item">
+      <div class="differentiator-icon">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z" /> <path d="M2 17l10 5 10-5" /> <path d="M2 12l10 5 10-5" /></svg>
+      </div>
+      <p>AI-first design rather than retrofitted optimization</p>
+     </div>
+     <div class="differentiator-item">
+      <div class="differentiator-icon">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>
+      </div>
+      <p>Learning-based routing instead of static heuristics</p>
+     </div>
+     <div class="differentiator-item">
+      <div class="differentiator-icon">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <path d="M2 12h20" /> <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
+      </div>
+      <p>Decentralized by architecture, not as an afterthought</p>
+     </div>
+     <div class="differentiator-item">
+      <div class="differentiator-icon">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>
+      </div>
+      <p>Built for edge and real-world network variability</p>
+     </div>
+    </div>
+    <div class="differentiator-note">
+     <p><strong>Note:</strong> GainFi is not a carrier replacement. It is a software-defined communication layer that improves how data moves across any network.</p>
+    </div>
+   </div>
+  </section>
+
+  <!-- Vision Section -->
+  <section id="vision">
+   <div class="container">
+    <div class="section-header">
+     <span class="section-label">LOOKING AHEAD</span>
+     <h2>Our Vision</h2>
+    </div>
+    <div class="vision-box">
+     <p>GainFi's long-term goal is to make communication networks adaptive, intelligent, and self-optimizing by default.</p>
+     <p>As models improve and node participation grows, the network becomes more efficient, resilient, and capable of supporting next-generation distributed applications.</p>
+    </div>
+   </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+   <div class="container">
+    <div class="footer-logo">
+     <img src="GainFi_Logo.JPG" alt="GainFi">
+     <span class="footer-logo-text">GainFi</span>
+    </div>
+    <p class="footer-text">GainFi – A NeuronMine Project</p>
+    <div class="footer-link">
+     <a href="https://neuronmine.com" target="_blank" rel="noopener noreferrer">neuronmine.com</a>
+    </div>
+    <div class="footer-bottom">
+     © 2025 GainFi. All rights reserved.
+    </div>
+   </div>
+  </footer>
+
+  <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+ </body>
+</html>
